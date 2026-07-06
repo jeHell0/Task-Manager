@@ -9,4 +9,5 @@ public class TaskItem
     public string Category { get; set; } = "Work";
     public string Priority { get; set; } = "Medium";
     public DateTime? DueDate { get; set; }
+    public int UserId { get; set; }
 }
