@@ -41,6 +41,8 @@ public class TaskController : ControllerBase
         }
         newTask.Id = _tasks.Any() ? _tasks.Max(t => t.Id) + 1 : 1;
         newTask.UserId = userId;
+        newTask.CreatedAt = DateTime.UtcNow;
+        newTask.LastTouched = DateTime.UtcNow;
         _tasks.Add(newTask);
         return Ok(newTask); 
     }
@@ -60,6 +62,9 @@ public class TaskController : ControllerBase
         task.Description = updated.Description;
         task.Priority = updated.Priority;
         task.DueDate = updated.DueDate;
+        task.Energy = updated.Energy;
+        task.SubTasks = updated.SubTasks;
+        task.LastTouched = DateTime.UtcNow;
 
         return Ok(task);
     }
